@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Sphere</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <h1>TravelSphere</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#random">Random Frame</a>
+            <a href="#gallery">Gallery</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h2>Explore The Beautiful World</h2>
+        <p>Discover beautiful destinations and unforgettable experiences.</p>
+    </section>
+
+    <!-- Random Image Frame -->
+    <section class="random-section" id="random">
+        <h2>Surprise Me</h2>
+        <p>A new random destination appears every 5 seconds, or press the button to pick one.</p>
+
+        <figure class="frame">
+            <div class="frame-photo">
+                <img id="randomImg" src="" alt="Random travel destination">
+            </div>
+            <figcaption class="frame-bar">
+                <span id="randomCaption">Loading...</span>
+                <button type="button" id="shuffleBtn">Show another</button>
+            </figcaption>
+        </figure>
+    </section>
+
+    <!-- Image Gallery -->
+    <section class="gallery-section" id="gallery">
+        <h2>Our Travel Gallery</h2>
+        <p>Click on any image to view it in a larger size.</p>
+
+        <div class="gallery">
+            <figure>
+                <a href="#img1"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500" alt="Mountain Lake"></a>
+                <figcaption>Mountain Lake</figcaption>
+            </figure>
+            <figure>
+                <a href="#img2"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500" alt="Tropical Beach"></a>
+                <figcaption>Tropical Beach</figcaption>
+            </figure>
+            <figure>
+                <a href="#img3"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=500" alt="Snowy Summit"></a>
+                <figcaption>Snowy Summit</figcaption>
+            </figure>
+            <figure>
+                <a href="#img4"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=500" alt="Ocean View"></a>
+                <figcaption>Ocean View</figcaption>
+            </figure>
+            <figure>
+                <a href="#img5"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500" alt="Lake Escape"></a>
+                <figcaption>Lake Escape</figcaption>
+            </figure>
+            <figure>
+                <a href="#img6"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=500" alt="Golden Sunset"></a>
+                <figcaption>Golden Sunset</figcaption>
+            </figure>
+            <figure>
+                <a href="#img7"><img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500" alt="Forest Valley"></a>
+                <figcaption>Forest Valley</figcaption>
+            </figure>
+            <figure>
+                <a href="#img8"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=500" alt="Road Trip"></a>
+                <figcaption>Road Trip</figcaption>
+            </figure>
+            <figure>
+                <a href="#img9"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Waterfall_1_-_Nashik_district%2C_Maharashtra%2C_India.jpg/960px-Waterfall_1_-_Nashik_district%2C_Maharashtra%2C_India.jpg" alt="Waterfall in Nashik district, Maharashtra"></a>
+                <figcaption>Nashik Waterfall</figcaption>
+            </figure>
+            <figure>
+                <a href="#img10"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Waterfall_on_Lohagadh_Fort_by_NishantAChavan.JPG/960px-Waterfall_on_Lohagadh_Fort_by_NishantAChavan.JPG" alt="Waterfall beside Lohagad Fort in Pune district"></a>
+                <figcaption>Lohagad Waterfall</figcaption>
+            </figure>
+            <figure>
+                <a href="#img11"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Raigad_Fort%2C_Maharashtra_%282018%29.jpg/960px-Raigad_Fort%2C_Maharashtra_%282018%29.jpg" alt="Historic Raigad Fort in Maharashtra"></a>
+                <figcaption>Raigad Fort</figcaption>
+            </figure>
+            <figure>
+                <a href="#img12"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Ajanta_caves_panorama_2010.jpg/960px-Ajanta_caves_panorama_2010.jpg" alt="Panoramic view of the Ajanta Caves"></a>
+                <figcaption>Ajanta Caves</figcaption>
+            </figure>
+            <figure>
+                <a href="#img13"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Tarkarli_Beach_-_Konkan_India.JPG/960px-Tarkarli_Beach_-_Konkan_India.JPG" alt="Tarkarli Beach on Maharashtra's Konkan coast"></a>
+                <figcaption>Tarkarli Beach</figcaption>
+            </figure>
+            <figure>
+                <a href="#img14"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Temple_atop_Mt._Kalsubai.jpg/960px-Temple_atop_Mt._Kalsubai.jpg" alt="Mountain summit and temple at Kalsubai, Maharashtra"></a>
+                <figcaption>Mount Kalsubai</figcaption>
+            </figure>
+            <figure>
+                <a href="#img15"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Courtyard_of_Chhatrapati_Shivaji_%28Prince_of_Wales%29_Museum_-_Mumbai_-_Maharashtra_-_India_%2825820057684%29.jpg/960px-Courtyard_of_Chhatrapati_Shivaji_%28Prince_of_Wales%29_Museum_-_Mumbai_-_Maharashtra_-_India_%2825820057684%29.jpg" alt="Courtyard of Chhatrapati Shivaji Maharaj Vastu Sangrahalaya in Mumbai"></a>
+                <figcaption>Mumbai Museum</figcaption>
+            </figure>
+            <figure>
+                <a href="#img16"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Panthera_tigris_tigris_Wild_tiger_in_habitat_Nagzira_maharashtra_India.jpg" alt="Tiger in its habitat at Nagzira, Maharashtra"></a>
+                <figcaption>Nagzira Wildlife Sanctuary</figcaption>
+            </figure>
+        </div>
+
+    </section>
+
+    <!-- Enlarged Images (each has an X close button) -->
+    <div id="img1" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200" alt="Mountain">
+    </div>
+
+    <div id="img2" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200" alt="Beach">
+    </div>
+
+    <div id="img3" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200" alt="Snow Mountains">
+    </div>
+
+    <div id="img4" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200" alt="Ocean">
+    </div>
+
+    <div id="img5" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200" alt="Lake">
+    </div>
+
+    <div id="img6" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1200" alt="Sunset">
+    </div>
+
+    <div id="img7" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200" alt="Forest Valley">
+    </div>
+
+    <div id="img8" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200" alt="Road Trip">
+    </div>
+
+    <div id="img9" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/63/Waterfall_1_-_Nashik_district%2C_Maharashtra%2C_India.jpg" alt="Waterfall in Nashik district, Maharashtra">
+    </div>
+
+    <div id="img10" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Waterfall_on_Lohagadh_Fort_by_NishantAChavan.JPG" alt="Waterfall beside Lohagad Fort in Pune district">
+    </div>
+
+    <div id="img11" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/8d/Raigad_Fort%2C_Maharashtra_%282018%29.jpg" alt="Historic Raigad Fort in Maharashtra">
+    </div>
+
+    <div id="img12" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Ajanta_caves_panorama_2010.jpg" alt="Panoramic view of the Ajanta Caves">
+    </div>
+
+    <div id="img13" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/Tarkarli_Beach_-_Konkan_India.JPG" alt="Tarkarli Beach on Maharashtra's Konkan coast">
+    </div>
+
+    <div id="img14" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Temple_atop_Mt._Kalsubai.jpg" alt="Mountain summit and temple at Kalsubai, Maharashtra">
+    </div>
+
+    <div id="img15" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9b/Courtyard_of_Chhatrapati_Shivaji_%28Prince_of_Wales%29_Museum_-_Mumbai_-_Maharashtra_-_India_%2825820057684%29.jpg" alt="Courtyard of Chhatrapati Shivaji Maharaj Vastu Sangrahalaya in Mumbai">
+    </div>
+
+    <div id="img16" class="lightbox">
+        <a href="#gallery" class="close-btn" aria-label="Close image">&times;</a>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Panthera_tigris_tigris_Wild_tiger_in_habitat_Nagzira_maharashtra_India.jpg" alt="Tiger in its habitat at Nagzira, Maharashtra">
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 TravelSphere | Explore The World</p>
+    </footer>
+
+    <script>
+        // Random image frame
+        const places = [
+            { id: "photo-1469474968028-56623f02e42e", name: "Misty Valley Sunrise" },
+            { id: "photo-1506905925346-21bda4d32df4", name: "Alpine Peaks" },
+            { id: "photo-1476514525535-07fb3b4ae5f1", name: "Lakeside Escape" },
+            { id: "photo-1488646953014-85cb44e25828", name: "Open Road Adventure" },
+            { id: "photo-1501785888041-af3ef285b470", name: "Mountain Lake" },
+            { id: "photo-1507525428034-b723cf961d3e", name: "Tropical Beach" },
+            { id: "photo-1519681393784-d120267933ba", name: "Snowy Summit" },
+            { id: "photo-1518837695005-2083093ee35b", name: "Ocean Waves" },
+            { id: "photo-1470770841072-f978cf4d019e", name: "Quiet Lake" },
+            { id: "photo-1470252649378-9c29740c9fa8", name: "Golden Sunset" }
+        ];
+
+        const img = document.getElementById("randomImg");
+        const caption = document.getElementById("randomCaption");
+        const btn = document.getElementById("shuffleBtn");
+        let current = -1;
+
+        function showRandom() {
+            let next;
+            do { next = Math.floor(Math.random() * places.length); }
+            while (next === current);
+            current = next;
+
+            const place = places[next];
+            img.classList.add("fading");
+            setTimeout(() => {
+                img.src = "https://images.unsplash.com/" + place.id + "?w=1000";
+                img.alt = place.name;
+                caption.textContent = place.name;
+            }, 300);
+        }
+
+        img.addEventListener("load", () => img.classList.remove("fading"));
+
+        btn.addEventListener("click", showRandom);
+
+        showRandom();
+        setInterval(showRandom, 5000);
+
+        // Press Esc to close the enlarged gallery image
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && location.hash.startsWith("#img")) {
+                location.hash = "gallery";
+            }
+        });
+    </script>
+
+</body>
+</html>

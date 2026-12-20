@@ -1,0 +1,274 @@
+/* ===== 1. VARIABLES & RESET ===== */
+:root {
+  --navy: #102A43;
+  --sky: #3A86FF;
+  --white: #FFFFFF;
+  --light: #F5F8FA;
+  --accent: #FFB703;
+  --header-h: 76px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Montserrat", Arial, sans-serif;
+  color: var(--navy);
+  background: var(--white);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+/* Sections stop below the fixed header when scrolled to */
+section { scroll-margin-top: 0; }
+
+.container { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ===== 2. HEADER ===== */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  height: var(--header-h);
+  color: var(--white);
+  background: var(--navy); /* fallback for browsers without scroll-driven animations */
+}
+/* Header starts transparent and fades to navy as you scroll (pure CSS) */
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    background: transparent;
+    animation: headerBg linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 140px;
+  }
+  @keyframes headerBg { to { background: var(--navy); box-shadow: 0 4px 20px rgba(0,0,0,.25); } }
+}
+
+.header-inner {
+  width: min(1120px, 100% - 3rem); height: 100%; margin-inline: auto; position: relative;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.logo { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.25rem; letter-spacing: -.01em; }
+.logo i { color: var(--accent); font-size: 1.5rem; transition: transform .6s; }
+.logo:hover i { transform: rotate(360deg); }
+
+.nav ul { display: flex; gap: 2.2rem; }
+.nav a { position: relative; font-weight: 500; font-size: .95rem; padding: .3rem 0; }
+.nav a::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: right;
+  transition: transform .3s;
+}
+.nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* Hamburger (hidden on desktop). The checkbox is hidden but still keyboard-focusable. */
+.menu-check { position: absolute; right: 0; top: 50%; margin: -22px 0 0; width: 44px; height: 44px; opacity: 0; cursor: pointer; z-index: 2; display: none; }
+.menu-toggle { display: none; width: 44px; height: 44px; cursor: pointer; position: relative; }
+.menu-check:focus-visible + .menu-toggle { outline: 3px solid var(--accent); outline-offset: 3px; }
+.menu-toggle span {
+  position: absolute; left: 10px; width: 24px; height: 2px; background: var(--white);
+  transition: transform .3s, opacity .3s, top .3s;
+}
+.menu-toggle span:nth-child(1) { top: 14px; }
+.menu-toggle span:nth-child(2) { top: 21px; }
+.menu-toggle span:nth-child(3) { top: 28px; }
+.menu-check:checked + .menu-toggle span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.menu-check:checked + .menu-toggle span:nth-child(2) { opacity: 0; }
+.menu-check:checked + .menu-toggle span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+/* ===== 3. BUTTONS ===== */
+.btn {
+  display: inline-block; border: 0; cursor: pointer;
+  font: 600 1rem "Montserrat", Arial, sans-serif;
+  padding: .95rem 2.2rem; border-radius: 999px;
+  transition: transform .25s, box-shadow .25s, background .25s;
+}
+.btn-accent { background: var(--accent); color: var(--navy); }
+.btn-accent:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(255,183,3,.4); background: #ffc533; }
+.btn-accent:active { transform: translateY(0); }
+
+/* ===== 4. HERO ===== */
+.hero {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center;
+  color: var(--white);
+  /* Dark transparent overlay on top of the photo */
+  background:
+    linear-gradient(105deg, rgba(16,42,67,.88) 0%, rgba(16,42,67,.55) 55%, rgba(16,42,67,.35) 100%),
+    url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=80") center / cover no-repeat,
+    var(--navy);
+}
+
+.hero-content { width: min(1120px, 100% - 3rem); margin-inline: auto; padding-top: var(--header-h); }
+
+.hero-title {
+  font-weight: 800; line-height: 1.05; letter-spacing: -.035em;
+  font-size: clamp(2.6rem, 7.5vw, 6rem);
+  max-width: 14ch;
+}
+.line { display: block; }
+
+/* Word-by-word reveal: each word rises from behind an invisible mask */
+.w {
+  display: inline-block; overflow: hidden; vertical-align: top;
+  padding-bottom: .08em;
+}
+.w { animation: wordUp .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * .09s + .2s); }
+
+@keyframes wordUp {
+  from { transform: translateY(110%) rotate(4deg); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+.hero-text {
+  max-width: 52ch; margin: 1.8rem 0 2.2rem;
+  font-size: clamp(1rem, 1.6vw, 1.2rem); color: rgba(255,255,255,.88);
+}
+.hero-btn i { margin-left: .4rem; font-size: .85em; }
+.btn i { display: inline-block; transition: transform .3s; }
+.btn:hover i.fa-paper-plane { transform: translateX(4px) rotate(-12deg); }
+.btn:hover i.fa-arrow-down { transform: translateY(4px); }
+
+/* Rotating passport-style stamp */
+.stamp {
+  position: absolute; right: clamp(1rem, 6vw, 5rem); bottom: clamp(1.5rem, 6vh, 4rem);
+  width: clamp(110px, 14vw, 190px); aspect-ratio: 1;
+  animation: spin 24s linear infinite, fadeIn 1.5s 1.6s both;
+}
+.stamp text { fill: var(--white); font: 600 13.5px "Montserrat", Arial, sans-serif; letter-spacing: .12em; }
+.stamp circle { fill: var(--accent); }
+
+@keyframes spin   { to { rotate: 360deg; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: .9; } }
+
+/* ===== 5. ABOUT ===== */
+.about { background: var(--light); padding: clamp(4.5rem, 10vw, 8rem) 0; }
+
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem); align-items: center;
+}
+
+h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }
+
+.about-text h2 { margin-bottom: 1.4rem; position: relative; padding-bottom: 1rem; }
+/* Underline that draws itself when the section scrolls into view */
+.about-text h2::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 4px;
+  background: var(--sky); border-radius: 4px; width: 90px;
+}
+@supports (animation-timeline: view()) {
+  .about-text h2::after { animation: drawLine linear both; animation-timeline: view(); animation-range: entry 20% entry 90%; }
+  @keyframes drawLine { from { width: 0; } to { width: 90px; } }
+}
+.about-text p { max-width: 56ch; color: #34495e; }
+
+.about-img { position: relative; max-width: 460px; justify-self: center; }
+/* Offset gold frame behind the photo */
+.about-img::before {
+  content: ""; position: absolute; inset: 18px -18px -18px 18px;
+  border: 3px solid var(--accent); border-radius: 24px; z-index: 0;
+  transition: transform .5s;
+}
+.about-img img {
+  position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 24px; transition: transform .6s, filter .6s;
+}
+.about-img { overflow: visible; }
+.about-img:hover img { transform: translate(-6px, -6px) scale(1.02); filter: saturate(1.15); }
+.about-img:hover::before { transform: translate(6px, 6px); }
+
+/* ===== 6. JOIN ===== */
+.join { background: var(--navy); color: var(--white); padding: clamp(4.5rem, 10vw, 8rem) 0; text-align: center; }
+.join-box { max-width: 720px; }
+.join h2 { margin-bottom: 1rem; }
+.join p { color: rgba(255,255,255,.82); }
+
+.join-form {
+  display: flex; gap: .7rem; margin: 2.4rem auto 0; max-width: 560px;
+  padding: .45rem; border-radius: 999px; background: var(--white);
+  transition: box-shadow .3s;
+}
+.join-form:focus-within { box-shadow: 0 0 0 4px var(--sky); }
+
+.join-form input {
+  flex: 1; min-width: 0; border: 0; background: transparent;
+  padding: 0 1.2rem; font: 500 1rem "Montserrat", Arial, sans-serif; color: var(--navy);
+}
+.join-form input:focus { outline: none; }
+.join-form input::placeholder { color: #7b8a99; }
+.join-form .btn { padding: .85rem 1.9rem; white-space: nowrap; }
+
+/* Hidden until the form is submitted (the URL then ends in #thanks) */
+.form-msg { display: none; margin-top: 1.2rem; font-weight: 600; color: var(--accent) !important; scroll-margin-top: 40vh; }
+.form-msg:target { display: block; }
+
+/* ===== 7. FOOTER ===== */
+.site-footer { background: #0b1f33; color: rgba(255,255,255,.8); padding: 2.5rem 0; font-size: .9rem; }
+.footer-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem; }
+.site-footer .logo { color: var(--white); font-size: 1.1rem; }
+.site-footer ul { display: flex; gap: 1.5rem; }
+.site-footer ul a:hover { color: var(--accent); }
+.footer-end { text-align: right; }
+.social { justify-content: flex-end; margin-bottom: .6rem; }
+.social a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.08); transition: background .25s, transform .25s, color .25s; }
+.social a:hover { background: var(--accent); color: var(--navy) !important; transform: translateY(-3px) rotate(-8deg); }
+
+/* ===== 8. SCROLL REVEAL (pure CSS, where supported) ===== */
+@supports (animation-timeline: view()) {
+  .reveal { animation: revealIn linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  @keyframes revealIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+}
+
+/* ===== 9. RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .footer-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .footer-end { text-align: center; }
+  .social { justify-content: center; }
+}
+
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }
+  .menu-check { display: block; }
+
+  /* Mobile menu slides down under the header */
+  .nav {
+    position: absolute; top: var(--header-h); left: 0; right: 0;
+    background: var(--navy); padding: 0 1.5rem;
+    max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .4s;
+  }
+  .menu-check:checked ~ .nav { max-height: 320px; padding: 1rem 1.5rem 1.8rem; }
+  .nav ul { flex-direction: column; gap: .4rem; }
+  .nav a { display: inline-block; padding: .7rem 0; font-size: 1.1rem; }
+
+  /* About: stack image and text */
+  .about-grid { grid-template-columns: 1fr; }
+  .about-img { max-width: 340px; margin-right: 18px; }
+
+  .stamp { display: none; }
+}
+
+@media (max-width: 480px) {
+  /* Form becomes a stacked layout so it fits small screens */
+  .join-form { flex-direction: column; border-radius: 28px; padding: .6rem; }
+  .join-form input { padding: .9rem 1rem; text-align: center; }
+  .join-form .btn { width: 100%; }
+  .hero-title { max-width: none; }
+}
+
+/* ===== 10. ACCESSIBILITY: respect reduced-motion settings ===== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}

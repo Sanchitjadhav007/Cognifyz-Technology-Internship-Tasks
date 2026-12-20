@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Sphere | Explore the World, One Journey at a Time</title>
+  <meta name="description" content="Travel Sphere inspires travellers to discover new destinations, cultures and adventures.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+  <!-- Animate.css (ready-made animations) and Font Awesome (icons), loaded from a CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Our Own Styles.css file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER SECTION ===== -->
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a href="#home" class="logo" aria-label="Travel Sphere home">
+        <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+        <span>Travel Sphere</span>
+      </a>
+
+      <!--  a hidden checkbox controls the mobile menu -->
+      <input type="checkbox" id="menuToggle" class="menu-check" aria-label="Toggle navigation menu">
+      <label for="menuToggle" class="menu-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
+
+      <nav class="nav" id="navMenu" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#join">Join Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <!-- Each word slides up from behind a mask, one after another -->
+        <h1 class="hero-title" aria-label="Explore the World, One Journey at a Time.">
+          <span class="line" aria-hidden="true"><span class="w" style="--i:0">Explore</span> <span class="w" style="--i:1">the</span> <span class="w" style="--i:2">World,</span></span>
+          <span class="line" aria-hidden="true"><span class="w" style="--i:3">One</span> <span class="w" style="--i:4">Journey</span> <span class="w" style="--i:5">at</span> <span class="w" style="--i:6">a</span> <span class="w" style="--i:7">Time.</span></span>
+        </h1>
+        <p class="hero-text animate__animated animate__fadeInUp" style="--animate-delay:.95s; --animate-duration:1s">Discover breathtaking destinations, explore new cultures, and create unforgettable memories. Your next adventure starts here with Travel Sphere.</p>
+        <a href="#about" class="btn btn-accent hero-btn animate__animated animate__zoomIn" style="--animate-delay:1.2s">Explore More <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+      </div>
+
+      <!-- Rotating text stamp, like a passport stamp (decorative) -->
+      <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="ring" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+        <text><textPath href="#ring">mountains • beaches • cities • forests • islands • deserts •</textPath></text>
+        <circle cx="100" cy="100" r="6"/>
+      </svg>
+    </section>
+
+    <!-- ===== ABOUT US ===== -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <h2>About Travel Sphere</h2>
+          <p>Travel Sphere is your gateway to discovering the beauty of the world. We believe that travelling is more than just visiting new places; it is about experiencing different cultures, meeting new people, and creating memories that last a lifetime. Our goal is to inspire travellers to explore new destinations, embrace adventures, and make every journey meaningful.</p>
+        </div>
+        <figure class="about-img reveal">
+          <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=80" alt="A traveller on a winding road through green mountain scenery" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== JOIN US ===== -->
+    <section class="join" id="join">
+      <div class="container join-box reveal">
+        <h2>Join Our Travel Community</h2>
+        <p>Stay inspired with exciting travel ideas, destination highlights, travel tips, and updates. Subscribe to Travel Sphere and let your next adventure begin!</p>
+
+        <form class="join-form" action="#thanks" method="get">
+          <label for="email" class="sr-only">Email address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email address" required autocomplete="email">
+          <button type="submit" class="btn btn-accent">Join Now <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+        </form>
+        <!-- Shown by CSS (:target) after the form is submitted -->
+        <p class="form-msg animate__animated animate__bounceIn" id="thanks" role="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Thank you for joining Travel Sphere! Get ready for your next adventure.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#home" class="logo"><span>Travel Sphere</span></a>
+      <nav aria-label="Footer navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#join">Join Us</a></li>
+        </ul>
+      </nav>
+      <div class="footer-end">
+        <ul class="social" aria-label="Social media">
+          <li><a href="#home" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+          <li><a href="#home" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+          <li><a href="#home" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
+        </ul>
+        <p>&copy; 2026 Travel Sphere. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

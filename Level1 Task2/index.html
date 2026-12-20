@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Basics</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Small JavaScript Tasks</h1>
+
+    <div class="cards">
+      <section>
+        <h2>Change a button's color</h2>
+        <button id="color-button" type="button">Click to change my color</button>
+      </section>
+
+      <section>
+        <h2>Time-based greeting</h2>
+        <button id="greeting-button" type="button">Show greeting</button>
+      </section>
+
+      <section>
+        <h2>Add two numbers</h2>
+        <form id="calculator">
+          <label for="number-one">First number</label>
+          <input id="number-one" name="number-one" type="number" step="any" required>
+          <label for="number-two">Second number</label>
+          <input id="number-two" name="number-two" type="number" step="any" required>
+          <button type="submit">Add</button>
+        </form>
+        <p id="result" aria-live="polite">Result: —</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="greeting-dialog" aria-labelledby="greeting-title">
+    <h2 id="greeting-title">A greeting for you</h2>
+    <p id="greeting-message"></p>
+    <button id="close-greeting" type="button">Close</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
